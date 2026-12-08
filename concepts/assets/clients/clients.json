@@ -1,0 +1,37 @@
+{
+ "planeta-kino": {
+  "alt": "Планета Кіно",
+  "w": 138,
+  "h": 187
+ },
+ "epicentr": {
+  "alt": "Епіцентр",
+  "w": 1219,
+  "h": 240
+ },
+ "gbar": {
+  "alt": "G.Bar",
+  "w": 796,
+  "h": 239
+ },
+ "novyi-zir": {
+  "alt": "Новий Зір",
+  "w": 551,
+  "h": 240
+ },
+ "gastrofamily": {
+  "alt": "Gastro Family",
+  "w": 618,
+  "h": 240
+ },
+ "rozetka": {
+  "alt": "Rozetka",
+  "w": 1038,
+  "h": 240
+ },
+ "novus": {
+  "alt": "Novus",
+  "w": 1084,
+  "h": 239
+ }
+}
