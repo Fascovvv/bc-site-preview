@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Бізнес-Конструктор — концепт 4 «.pro, переосмислений»</title>
+<link rel="icon" href="../assets/logo/BK-icon-navy-512.png">
+<style>
+@font-face{font-family:"Montserrat";src:url(../assets/fonts/montserrat-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Montserrat";src:url(../assets/fonts/montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fixel Text";src:url(../assets/fonts/FixelText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fixel Text";src:url(../assets/fonts/FixelText-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fixel Text";src:url(../assets/fonts/FixelText-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+</style>
+<link rel="preload" href="../assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/img/kyrylo-cutout.webp" as="image">
+<style>
+:root{
+ --ink:#0B1033;--ink-2:#2A2F52;--muted:#5A5F7D;--line:#E7E7F1;--line-2:#D9D9E8;
+ --indigo:#3B3BEA;--indigo-d:#2B2BC9;--violet:#7C6CF6;--lav:#B9B4FF;--lav-1:#F1F0FF;--lav-2:#F7F7FC;--paper:#fff;
+ --amber:#F2A20C;--flame:#EE5A1F;--warm:linear-gradient(100deg,#D8620B 0%,#CC3A1C 100%);
+ --grad-ink:linear-gradient(92deg,#3B3BEA 0%,#5B4DF0 50%,#8273F5 100%);
+ --r-xs:10px;--r-s:14px;--r:20px;--r-l:28px;--r-xl:36px;
+ --sh-1:0 1px 2px rgba(11,16,51,.05),0 2px 8px -2px rgba(11,16,51,.06);
+ --sh-2:0 1px 2px rgba(11,16,51,.05),0 14px 34px -14px rgba(36,36,140,.22);
+ --sh-3:0 2px 4px rgba(11,16,51,.05),0 28px 60px -24px rgba(36,36,140,.34);
+ --wrap:1264px;--pad:clamp(20px,4vw,48px);--sec:clamp(80px,8.5vw,128px);
+ --ease:cubic-bezier(.16,1,.3,1);
+ --f-d:"Montserrat",system-ui,sans-serif;--f-t:"Fixel Text","Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:var(--f-t);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+::selection{background:#DCD9FF;color:var(--ink)}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:8px}
+html{scrollbar-color:#C9C6EE transparent}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.ic{flex:none}
+h1,h2,h3,h4{font-family:var(--f-d);color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(32px,3.5vw,50px);font-weight:700;line-height:1.08;letter-spacing:-.035em}
+h3{font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.num{font-family:var(--f-d);font-variant-numeric:tabular-nums lining-nums}
+.sec{padding:var(--sec) 0}
+.mist{background:var(--lav-2)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.head p{color:var(--muted);font-size:18px;max-width:46ch;justify-self:end}
+.head.solo{grid-template-columns:1fr}.head.solo p{justify-self:start;margin-top:-6px}
+.head .tools{justify-self:end;display:flex;align-items:center;gap:20px}
+/* buttons */
+.btn{--h:56px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 26px;border-radius:16px;font-family:var(--f-d);font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1;white-space:nowrap;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .2s,border-color .2s,color .2s}
+.btn .ic{transition:transform .35s var(--ease)}
+.btn:hover .ic{transform:translateX(3px)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-warm{background:var(--warm);color:#fff;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 26px -12px rgba(204,58,28,.6)}
+.btn-warm:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 34px -14px rgba(204,58,28,.7)}
+.btn-white{background:#fff;color:var(--ink);border:1px solid var(--line-2);box-shadow:var(--sh-1)}
+.btn-white:hover{border-color:#BDB8F5;box-shadow:var(--sh-2);transform:translateY(-2px)}
+.btn-white .play{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFF1E3;color:#D8620B}
+.btn-indigo{background:var(--indigo);color:#fff;box-shadow:0 10px 24px -12px rgba(59,59,234,.7)}
+.btn-indigo:hover{background:var(--indigo-d);transform:translateY(-1px)}
+.btn-sm{--h:44px;padding:0 20px;font-size:15px;border-radius:999px}
+.link{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-d);font-weight:600;font-size:15.5px;color:var(--indigo);white-space:nowrap}
+.link .ic{transition:transform .35s var(--ease)}.link:hover .ic{transform:translateX(4px)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;font-family:var(--f-d);font-size:13px;font-weight:600;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.stars{display:inline-flex;gap:2px;color:#3B3BEA}
+/* light beams (the .pro motif, refined) */
+.beams{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.beams i{position:absolute;top:-10%;bottom:-10%;width:var(--w,120px);left:var(--x);background:linear-gradient(180deg,transparent,var(--c,rgba(124,108,246,.28)) 30%,var(--c,rgba(124,108,246,.28)) 62%,transparent);filter:blur(var(--b,34px));opacity:var(--o,1);transform:skewX(-4deg);animation:beam 16s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes beam{0%{transform:translateX(-14px) skewX(-4deg);opacity:var(--o,1)}100%{transform:translateX(18px) skewX(-4deg);opacity:calc(var(--o,1)*.65)}}
+/* header */
+.hdr{position:sticky;top:0;z-index:60;transition:background-color .3s,box-shadow .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.8) blur(16px);-webkit-backdrop-filter:saturate(1.8) blur(16px);border-color:rgba(11,16,51,.06)}
+.hdr .wrap{display:flex;align-items:center;height:76px;gap:32px}
+.logo img{height:36px;width:auto}
+.nav{display:flex;gap:4px;margin:0 auto;font-family:var(--f-d);font-size:15px;font-weight:500}
+.nav a{padding:9px 14px;border-radius:999px;color:var(--ink-2);transition:background-color .2s,color .2s}
+.nav a:hover{background:rgba(59,59,234,.07);color:var(--indigo)}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.login{font-family:var(--f-d);font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--ink)}
+.login:hover{color:var(--indigo)}
+.burger{display:none;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;border:1px solid var(--line-2);background:#fff}
+.mnav{display:none}
+/* hero */
+.hero{position:relative;margin-top:-77px;padding-top:77px;background:linear-gradient(180deg,#F6F5FF 0%,#FBFBFE 62%,#fff 100%);overflow:hidden;isolation:isolate}
+.hero .beams{z-index:-1;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 30%,#000 100%);mask:linear-gradient(90deg,transparent 0%,#000 30%,#000 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:24px;height:max(640px,min(823px,calc(100svh - 77px)));align-items:stretch}
+.hero-copy{align-self:center;padding:40px 0 64px}
+.rating{display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 16px 0 14px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(59,59,234,.14);box-shadow:var(--sh-1);backdrop-filter:blur(8px);font-size:14px;color:var(--muted)}
+.rating b{font-family:var(--f-d);font-size:15px;color:var(--ink);font-weight:700}
+.hero h1{margin-top:28px;font-size:clamp(44px,5.4vw,80px);line-height:1;letter-spacing:-.045em;font-weight:700}
+.hero h1 .l{display:block}
+.grad{background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.hero .lead{margin-top:28px;font-size:19px;line-height:1.55;color:var(--ink-2);max-width:44ch}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.facts{display:flex;flex-wrap:wrap;margin-top:44px;gap:0}
+.facts div{display:flex;flex-direction:column;gap:2px;padding:0 28px;border-left:1px solid var(--line-2)}
+.facts div:first-child{padding-left:0;border-left:0}
+.facts b{font-family:var(--f-d);font-size:24px;font-weight:700;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.facts b i{width:8px;height:8px;border-radius:50%}
+.facts span{font-size:14px;color:var(--muted);padding-left:16px}
+.hero-vis{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.hero-vis .halo{position:absolute;left:50%;bottom:-8%;width:86%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(124,108,246,.30),rgba(124,108,246,.10) 55%,transparent 72%)}
+.hero-vis .ring{position:absolute;left:58%;top:15%;width:min(560px,92%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(59,59,234,.12)}
+.hero-vis .ring.r2{top:24%;left:58%;width:min(400px,68%);border-color:rgba(59,59,234,.09)}
+.hero-vis img.person{position:absolute;bottom:0;right:2%;height:94%;width:auto;max-width:none}
+.ev-float{position:absolute;left:-12px;bottom:112px;width:272px;padding:16px 16px 16px 16px;border-radius:20px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-3);display:grid;grid-template-columns:52px 1fr;gap:4px 14px;transition:transform .4s var(--ease)}
+.ev-float:hover{transform:translateY(-3px)}
+.ev-float .d{grid-row:span 2;height:56px;border-radius:14px;background:var(--lav-1);color:var(--indigo);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ev-float .d b{font-family:var(--f-d);font-size:22px}.ev-float .d span{font-size:11.5px;font-weight:600;margin-top:3px}
+.ev-float small{font-size:12.5px;color:var(--muted);line-height:1.3}
+.ev-float strong{font-family:var(--f-d);font-size:14px;line-height:1.3;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(.35em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadein{from{opacity:0;transform:translateY(18px) scale(1.015)}to{opacity:1;transform:none}}
+.hero .rating,.hero h1 .l,.hero .lead,.hero .btns,.hero .facts{animation:rise .9s var(--ease) both}
+.hero h1 .l:nth-child(1){animation-delay:.05s}.hero h1 .l:nth-child(2){animation-delay:.14s}.hero h1 .l:nth-child(3){animation-delay:.23s}
+.hero .lead{animation-delay:.34s}.hero .btns{animation-delay:.42s}.hero .facts{animation-delay:.5s}
+.hero-vis img.person{animation:fadein 1.2s var(--ease) .1s both}
+.ev-float{animation:fadein 1s var(--ease) .7s both}
+/* logo strip */
+.logos{padding:30px 0 34px;border-bottom:1px solid var(--line)}
+.logos .wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center}
+.logos p{font-size:14px;color:var(--muted);line-height:1.4}
+.marq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq ul{display:flex;width:max-content;list-style:none;animation:marq 38s linear infinite}
+.marq:hover ul{animation-play-state:paused}
+.marq li{font-family:var(--f-d);font-weight:800;font-size:19px;letter-spacing:.01em;color:#8D90AB;padding:0 34px;white-space:nowrap;transition:color .2s}
+.marq li:hover{color:var(--ink)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* roles */
+.seg{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:18px;background:var(--lav-2);border:1px solid var(--line);margin-bottom:28px;max-width:100%}
+.seg .tab-ind{position:absolute;left:0;top:0;border-radius:13px;background:#fff;box-shadow:0 1px 2px rgba(11,16,51,.08),0 6px 16px -6px rgba(11,16,51,.16);transition:transform .45s var(--ease),width .45s var(--ease)}
+.seg [role=tab]{position:relative;z-index:1;height:48px;padding:0 22px;border-radius:13px;font-family:var(--f-d);font-weight:600;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:10px;white-space:nowrap;transition:color .25s}
+.seg [role=tab] i{width:8px;height:8px;border-radius:50%;background:var(--tc);opacity:.45;transition:opacity .25s}
+.seg [role=tab][aria-selected=true]{color:var(--ink)}.seg [role=tab][aria-selected=true] i{opacity:1}
+.seg [role=tab]:hover{color:var(--ink)}
+.role{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);border:1px solid var(--line);border-radius:var(--r-l);background:#fff;overflow:hidden;box-shadow:var(--sh-1)}
+.role-main{position:relative;padding:44px;display:flex;flex-direction:column;gap:20px;background:linear-gradient(160deg,color-mix(in oklab,var(--rc) 9%,#fff) 0%,color-mix(in oklab,var(--rc) 3%,#fff) 100%);overflow:hidden;isolation:isolate;min-height:420px}
+.role-main::after{content:"";position:absolute;right:-150px;bottom:-170px;width:360px;aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in oklab,var(--rc) 22%,transparent);box-shadow:0 0 0 56px color-mix(in oklab,var(--rc) 2.5%,transparent),0 0 0 57px color-mix(in oklab,var(--rc) 10%,transparent);z-index:-1}
+.role-main .meta{font-size:14px;color:color-mix(in oklab,var(--rc) 70%,var(--ink));font-weight:500}
+.role-main h3{font-size:clamp(23px,2.1vw,30px);line-height:1.25;letter-spacing:-.025em;font-weight:600;max-width:24ch}
+.role-main .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.picks{display:flex;flex-direction:column}
+.pick{position:relative;display:grid;grid-template-columns:118px 1fr 40px;gap:4px 20px;align-items:center;padding:24px 32px;border-top:1px solid var(--line);transition:background-color .25s}
+.pick:first-child{border-top:0}
+.pick:hover{background:var(--lav-2)}
+.pick .k{grid-row:span 2;align-self:start;margin-top:3px;font-size:13px;font-weight:600;color:var(--kc);display:flex;align-items:center;gap:8px}
+.pick h4{font-family:var(--f-d);font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.pick p{font-size:14.5px;color:var(--muted);line-height:1.45;grid-column:2}
+.pick .go{grid-column:3;grid-row:1/span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--ink-2);transition:all .35s var(--ease)}
+.pick:hover .go{background:var(--indigo);border-color:var(--indigo);color:#fff;transform:rotate(-45deg)}
+[role=tabpanel].is-in .role-main>*,[role=tabpanel].is-in .pick{animation:rise .6s var(--ease) both}
+[role=tabpanel].is-in .pick:nth-child(2){animation-delay:.05s}[role=tabpanel].is-in .pick:nth-child(3){animation-delay:.1s}[role=tabpanel].is-in .pick:nth-child(4){animation-delay:.15s}
+/* sliders */
+.ctrl{display:flex;gap:8px}
+.ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-2);background:#fff;display:grid;place-items:center;color:var(--ink);transition:all .3s var(--ease)}
+.ctrl button:hover:not(:disabled){border-color:var(--ink);background:var(--ink);color:#fff}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.counter{font-family:var(--f-d);font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+.track{display:grid;grid-auto-flow:column;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 4px 28px;margin:-8px -4px 0;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track>*{scroll-snap-align:start}
+.rail{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.rail i{display:block;height:100%;background:var(--ink);border-radius:2px;transition:transform .25s}
+/* programs */
+.track.p{grid-auto-columns:calc((100% - 3*24px)/4)}
+.pcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4.15;border-radius:var(--r-l);overflow:hidden;isolation:isolate;color:#fff;padding:24px;box-shadow:var(--sh-2);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--ease)}
+.pcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,16,51,0) 22%,color-mix(in oklab,var(--rc) 55%,#0B1033) 64%,color-mix(in oklab,var(--rc) 70%,#070A24) 100%)}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--sh-3)}
+.pcard:hover img{transform:scale(1.05)}
+.pcard .pill{position:absolute;left:18px;top:18px;background:rgba(255,255,255,.92);color:color-mix(in oklab,var(--rc) 85%,#000);height:30px;font-size:12.5px;backdrop-filter:blur(8px)}
+.pcard h3{font-size:22px;color:#fff;line-height:1.18}
+.pcard p{margin-top:10px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .ft{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:rgba(255,255,255,.9)}
+.pcard .ft .ic{transition:transform .35s var(--ease)}.pcard:hover .ft .ic{transform:translateX(4px)}
+.prog-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:28px}
+.prog-foot .rail{flex:1;max-width:560px}
+/* accelerator */
+.acc-sec{padding:0 0 var(--sec)}
+.acc{position:relative;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);border-radius:var(--r-xl);overflow:hidden;isolation:isolate;border:1px solid rgba(214,138,40,.22);background:
+ radial-gradient(60% 80% at 0% 0%,rgba(255,214,150,.45),transparent 70%),
+ radial-gradient(50% 90% at 100% 100%,rgba(255,170,130,.22),transparent 70%),
+ linear-gradient(115deg,#FFF8EC 0%,#F8F3FF 48%,#EFEEFF 100%);box-shadow:0 40px 80px -48px rgba(140,70,20,.35)}
+.acc .beams{z-index:-1;-webkit-mask:linear-gradient(90deg,transparent 40%,#000 75%);mask:linear-gradient(90deg,transparent 40%,#000 75%)}
+.acc-copy{padding:64px 0 60px 64px}
+.acc .pill{background:rgba(242,162,12,.12);color:#874703;border:1px solid rgba(242,162,12,.3)}
+.acc h2{margin-top:26px;font-size:clamp(40px,4.7vw,70px);font-weight:800;letter-spacing:-.04em;line-height:.95;background:linear-gradient(95deg,#E9A00C 0%,#EF7A16 45%,#E8481E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.acc .sub{margin-top:18px;font-size:19px;color:var(--ink-2);max-width:40ch;line-height:1.5}
+.acc .dur{margin-top:22px;display:flex;align-items:center;gap:14px;font-family:var(--f-d)}
+.acc .dur b{font-size:30px;font-weight:700;letter-spacing:-.03em;color:#C45A06}
+.acc .dur span{font-size:14px;color:var(--muted);padding-left:14px;border-left:1px solid rgba(196,90,6,.3);line-height:1.35}
+.feat{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px}
+.feat li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(140,70,20,.05);backdrop-filter:blur(6px);font-size:14.5px;line-height:1.4;color:var(--ink-2);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.feat li:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(140,70,20,.35)}
+.feat .ib{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,#FFF1D6,#FFE1CC);color:#C9580A}
+.acc .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.acc-vis{position:relative;display:flex;align-items:flex-end;justify-content:center}
+.acc-vis::before{content:"";position:absolute;left:50%;bottom:-30%;width:118%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,120,.45),rgba(255,190,120,.12) 60%,transparent 75%)}
+.acc-vis .ring{position:absolute;left:50%;top:9%;width:78%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(214,120,30,.2)}
+.acc-vis img{position:absolute;bottom:0;left:0;right:0;margin:0 auto;height:92%;max-height:620px;width:auto;max-width:none}
+/* path */
+.path{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;counter-reset:s}
+.path::before{content:"";position:absolute;left:28px;right:calc(25% - 49px);top:27px;height:1px;background:linear-gradient(90deg,var(--indigo),var(--violet) 60%,#F0A36B)}
+.path li{position:relative;display:flex;flex-direction:column;gap:12px}
+.path .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-d);font-weight:700;font-size:18px;background:#fff;border:1px solid var(--line-2);color:var(--indigo);box-shadow:0 0 0 8px var(--lav-2);margin-bottom:14px;position:relative}
+.path li:last-child .n{background:var(--warm);border:0;color:#fff}
+.path h3{font-size:22px}
+.path p{font-size:15.5px;color:var(--muted);max-width:30ch}
+.path .link{margin-top:4px}
+/* numbers */
+.nums{position:relative;background:#0B1033;color:#fff;overflow:hidden;isolation:isolate}
+.nums .beams{z-index:-1;opacity:.9}
+.nums h2{color:#fff;max-width:20ch}
+.nums .head p{color:#B9BCD8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14)}
+.stat{padding:36px 28px 8px;border-left:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:10px}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--f-d);font-weight:600;font-size:clamp(48px,5vw,76px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.stat b sup{font-size:.5em;vertical-align:.55em;margin-left:2px;color:var(--lav)}
+.stat .lb{font-size:15.5px;color:#B9BCD8;max-width:22ch}
+.stat .stars{color:#F6B73C}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.about h2{max-width:16ch}
+.about .p{margin-top:24px;font-size:18px;color:var(--ink-2);max-width:52ch}
+.about .p+.p{margin-top:14px;color:var(--muted);font-size:17px}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:30px;padding-top:28px;border-top:1px solid var(--line)}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45}
+.checks .ic{color:var(--indigo);margin-top:1px}
+.about .link{margin-top:32px}
+.collage{position:relative;aspect-ratio:1/1.02}
+.collage .a{position:absolute;inset:0 0 9% 14%;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--sh-2)}
+.collage .b{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:6px solid #fff;box-shadow:var(--sh-3)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .cap{position:absolute;right:20px;top:20px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);font-size:13.5px;line-height:1.3;box-shadow:var(--sh-1)}
+.collage .cap b{display:block;font-family:var(--f-d);font-size:14px}
+/* reviews */
+.track.r{grid-auto-columns:calc((100% - 2*24px)/3)}
+.rcard{display:flex;flex-direction:column;border-radius:var(--r-l);background:#fff;border:1px solid var(--line);overflow:hidden;transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+.rcard:hover{box-shadow:var(--sh-2);transform:translateY(-3px)}
+.rcard .v{position:relative;display:flex;align-items:center;gap:16px;padding:22px 24px 0}
+.rcard .v .th{position:relative;width:112px;height:112px;flex:none;border-radius:18px;overflow:hidden;background:#0B1033}
+.rcard .v img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.rcard .v .th::after{content:"";position:absolute;inset:0;background:rgba(11,16,51,.18);transition:background-color .3s}
+.rcard .v .pb{position:absolute;z-index:1;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:0 8px 20px -6px rgba(0,0,0,.4);transition:transform .4s var(--ease)}
+.rcard .v .pb .ic{margin-left:2px}
+.rcard .v .lbl{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--muted)}
+.rcard .v .lbl b{font-family:var(--f-d);font-size:15px;color:var(--ink)}
+.rcard .v .lbl em{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-d);font-weight:600;font-size:12.5px;color:#B93C0E}
+.rcard:hover .v img{transform:scale(1.06)}
+.rcard:hover .v .pb{transform:scale(1.1)}
+.rcard .bd{padding:24px 26px 26px;display:flex;flex-direction:column;gap:16px;flex:1}
+.rcard blockquote{font-family:var(--f-d);font-size:17.5px;font-weight:600;line-height:1.42;letter-spacing:-.015em;color:var(--ink)}
+.rcard .who{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding-top:16px;border-top:1px solid var(--line)}
+.rcard .who b{font-family:var(--f-d);font-size:15px}
+.rcard .who span{font-size:13.5px;color:var(--muted)}
+.rcard.text{background:linear-gradient(170deg,var(--lav-1),#fff 60%)}
+.rcard.text .bd{padding-top:30px}
+.rcard.text .q{font-family:var(--f-d);font-size:64px;line-height:.6;color:var(--violet);height:26px}
+/* experts */
+.track.x{grid-auto-columns:calc((100% - 4*24px)/5)}
+.xcard{display:flex;flex-direction:column;gap:14px}
+.xcard .ph{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,#ECEBFF,#F7F7FC);display:grid;place-items:center}
+.xcard .ph img{width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(.92);transition:transform .8s var(--ease),filter .4s}
+.xcard:hover .ph img{transform:scale(1.04);filter:saturate(1.05)}
+.xcard .mono{font-family:var(--f-d);font-size:44px;font-weight:700;letter-spacing:-.04em;color:#6E64E4}
+.xcard b{font-family:var(--f-d);font-size:16px;letter-spacing:-.01em;display:block}
+.xcard span{font-size:13.5px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
+/* events */
+.evwrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:48px;align-items:start}
+.evf{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);border-radius:var(--r-l);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--sh-2);isolation:isolate}
+.evf-copy{padding:36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.evf .meta{display:flex;gap:12px;align-items:center;font-size:13.5px}
+.evf .meta .pill{height:28px;padding:0 12px;font-size:12.5px;background:var(--lav-1);color:var(--indigo)}
+.evf .meta .free{color:#13865A;font-weight:600}
+.evf .when{font-size:15px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.evf .when b{font-family:var(--f-d);font-size:30px;font-weight:700;letter-spacing:-.035em;color:var(--ink)}
+.evf h3{font-size:22px;line-height:1.28;letter-spacing:-.02em}
+.evf h3 a:hover{color:var(--indigo)}
+.evf .spk{font-size:14.5px;color:var(--muted)}
+.cd{display:flex;gap:8px;margin:6px 0 10px}
+.cd div{min-width:72px;padding:10px 12px;border-radius:14px;background:var(--lav-2);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;line-height:1}
+.cd b{font-family:var(--f-d);font-size:26px;font-weight:700;letter-spacing:-.03em}
+.cd span{font-size:12px;color:var(--muted);margin-top:5px}
+.evf-vis{position:relative;background:radial-gradient(80% 60% at 50% 100%,rgba(210,51,110,.22),transparent 70%),linear-gradient(170deg,#F7F0FF,#FFEFF4);min-height:100%}
+.evf-vis img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:88%;width:auto;max-width:none}
+.evlist>h3{font-size:18px;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.utabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.utabs [role=tab]{position:relative;padding:0 0 14px;font-family:var(--f-d);font-weight:600;font-size:15.5px;color:var(--muted)}
+.utabs [role=tab][aria-selected=true]{color:var(--ink)}
+.utabs [role=tab][aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);border-radius:2px}
+.utabs small{font-weight:500;color:var(--muted);margin-left:4px}
+.ev{display:grid;grid-template-columns:76px 1fr 40px;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);position:relative}
+.ev .date{display:flex;flex-direction:column;line-height:1}
+.ev .date b{font-family:var(--f-d);font-size:30px;font-weight:600;letter-spacing:-.04em}
+.ev .date span{font-size:13px;color:var(--muted);margin-top:6px}
+.ev .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.ev .meta .pill{height:26px;padding:0 10px;font-size:12px;background:var(--lav-1);color:var(--indigo)}
+.ev .meta .free{color:#13865A;font-weight:600}
+.ev h3{font-size:16px;font-weight:600;line-height:1.35;letter-spacing:-.015em}
+.ev h3 a::after{content:"";position:absolute;inset:0}
+.ev .go{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:all .35s var(--ease)}
+.ev:hover .go{background:var(--ink);border-color:var(--ink);color:#fff}
+.ev:hover h3{color:var(--indigo)}
+.ev.past .date b{color:#767A98}
+/* tests */
+.diag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.quiz{position:relative;border-radius:var(--r-l);padding:40px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh-2);display:flex;flex-direction:column;gap:16px;overflow:hidden;isolation:isolate}
+.quiz::before{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,108,246,.18),transparent);z-index:-1}
+.quiz .top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+.quiz .bar{height:4px;border-radius:4px;background:var(--lav-1);overflow:hidden}
+.quiz .bar i{display:block;height:100%;width:4%;background:var(--grad-ink);border-radius:4px;transition:width .6s var(--ease)}
+.quiz h3{font-size:24px;line-height:1.25;margin-top:6px}
+.opts{display:grid;gap:8px;margin-top:4px}
+.opts button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:#fff;font-size:15.5px;transition:all .25s var(--ease)}
+.opts button::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid #B6B8CF;transition:all .25s}
+.opts button:hover{border-color:#B9B4FF;background:var(--lav-2)}
+.opts button[aria-pressed=true]{border-color:var(--indigo);background:var(--lav-1);color:var(--ink)}
+.opts button[aria-pressed=true]::before{border:5px solid var(--indigo)}
+.quiz .res{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;border-radius:14px;background:linear-gradient(100deg,#FFF6EA,#FFEDE4);font-size:14.5px}
+.quiz .res[hidden]{display:none}
+.quiz .qnote{margin-top:auto;padding-top:8px;font-size:13.5px;color:var(--muted)}
+.tl.all{background:var(--ink);color:#fff;justify-content:center}.tl.all small{color:#B9BCD8}.tl.all .ic{color:#fff}.tl.all:hover{background:var(--indigo)}
+.tlist{border-radius:var(--r-l);border:1px solid var(--line);background:#fff;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.tl{display:flex;flex-direction:column;gap:6px;padding:22px 24px;border-top:1px solid var(--line);border-left:1px solid var(--line);transition:background-color .25s;position:relative}
+.tl:nth-child(-n+2){border-top:0}.tl:nth-child(odd){border-left:0}
+.tl:hover{background:var(--lav-2)}
+.tl .t{font-size:12.5px;font-weight:600;color:var(--tc);display:flex;align-items:center;gap:7px}
+.tl b{font-family:var(--f-d);font-size:15.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em;padding-right:22px}
+.tl small{font-size:13px;color:var(--muted)}
+.tl .ic{position:absolute;right:20px;top:24px;color:#A3A6C2;transition:all .35s var(--ease)}
+.tl:hover .ic{color:var(--indigo);transform:translate(2px,-2px)}
+/* blog */
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.post{display:flex;flex-direction:column;border-radius:var(--r-l);overflow:hidden;background:#fff;border:1px solid var(--line);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+.post:hover{box-shadow:var(--sh-2);transform:translateY(-3px)}
+.cover{position:relative;aspect-ratio:16/7.2;display:grid;place-items:center;padding:28px;overflow:hidden}
+.cover.hr{background:linear-gradient(135deg,#FFF0F5,#F4F0FF)}
+.cover.ai{background:linear-gradient(135deg,#EEF0FF,#E9F6FF)}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-width:440px}
+.flow span{padding:8px 14px;border-radius:999px;background:#fff;font-family:var(--f-d);font-weight:600;font-size:13.5px;box-shadow:var(--sh-1);color:#9A2450}
+.flow .ic{color:#D2336E}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:440px}
+.vs>div{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--sh-1)}
+.vs>div:last-child{background:var(--indigo);color:#fff}
+.vs b{font-family:var(--f-d);font-size:14px}
+.vs ol{margin-top:8px;padding-left:18px;font-size:13px;line-height:1.55;opacity:.85}
+.post .bd{padding:24px 28px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post small{font-size:13.5px;color:var(--muted)}
+.post h3{font-size:22px;line-height:1.25}
+.post p{font-size:15.5px;color:var(--muted)}
+.post .ft{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+.post .ft .ic{color:var(--indigo);transition:transform .35s var(--ease)}.post:hover .ft .ic{transform:translateX(4px)}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.topics a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:#fff;font-family:var(--f-d);font-size:14px;font-weight:500;transition:all .25s}
+.topics a:hover{border-color:var(--indigo);color:var(--indigo)}
+.topics small{font-size:12px;color:var(--muted)}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:72px;align-items:start}
+.faq .side{position:sticky;top:110px}
+.faq .side p{margin-top:18px;color:var(--muted);font-size:17px;max-width:36ch}
+.faq .side .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.qa{border-bottom:1px solid var(--line-2)}
+.qa:first-child{border-top:1px solid var(--line-2)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;font-family:var(--f-d);font-weight:600;font-size:18px;letter-spacing:-.015em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover{color:var(--indigo)}
+.qa .pm{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);transition:transform .4s var(--ease),background-color .25s,color .25s}
+.qa[open] .pm{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+.qa p{padding:0 64px 26px 0;color:var(--ink-2);font-size:16px;max-width:68ch}
+.qa[open] p{animation:rise .5s var(--ease) both}
+/* cta */
+.cta{padding:0 0 var(--sec)}
+.cta-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:64px;border-radius:var(--r-xl);overflow:hidden;isolation:isolate;background:radial-gradient(60% 80% at 100% 0%,#5F50EE 0%,transparent 60%),linear-gradient(140deg,#2B2BC9 0%,#3B3BEA 45%,#232394 100%);color:#fff}
+.cta-card .beams{z-index:-1;opacity:.8}
+.cta-card h2{color:#fff;max-width:17ch;font-size:clamp(30px,3.2vw,46px)}
+.cta-card .lead{margin-top:20px;font-size:18px;color:#fff;max-width:44ch}
+.cta-card .checks{grid-template-columns:1fr;border-color:rgba(255,255,255,.18);margin-top:32px}
+.cta-card .checks li{color:#fff}.cta-card .checks .ic{color:#FFC48A}
+.form{background:#fff;color:var(--ink);border-radius:var(--r-l);padding:32px;display:grid;gap:14px;box-shadow:0 30px 60px -30px rgba(10,10,60,.6);align-self:start}
+.form label{min-width:0;display:grid;gap:7px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.form input,.form textarea{width:100%;min-width:0;height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--lav-2);font-size:16px;transition:border-color .2s,background-color .2s,box-shadow .2s;outline:none}
+.form textarea{height:96px;padding:14px 16px;resize:vertical}
+.form input:hover,.form textarea:hover{border-color:#C9C6EE}
+.form input:focus,.form textarea:focus{border-color:var(--indigo);background:#fff;box-shadow:0 0 0 4px rgba(59,59,234,.12)}
+.form [aria-invalid=true]{border-color:#C8321F;background:#FFF6F4}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .btn{width:100%;margin-top:6px}
+.form .err{font-size:14px;color:#B42318}
+.form .ok{padding:14px 16px;border-radius:14px;background:#EAF7F0;color:#0B6B43;font-weight:500;font-size:15px}
+.form .note{font-size:12.5px;color:var(--muted);text-align:center}
+.form.sent label,.form.sent .row,.form.sent .btn,.form.sent .note{display:none}
+/* footer */
+.ftr{background:#0B1033;color:#A9ACC8;padding:80px 0 36px;font-size:15px}
+.ftr .top{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:40px}
+.ftr .top img{height:36px;width:auto;margin-bottom:20px}
+.ftr .top p{max-width:32ch;line-height:1.55}
+.ftr h4{color:#fff;font-size:15px;font-weight:600;margin-bottom:16px}
+.ftr ul{list-style:none;display:grid;gap:10px}
+.ftr a{transition:color .2s}.ftr a:hover{color:#fff}
+.ftr .bot{margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
+.soc{display:flex;gap:10px;margin-top:24px}
+.soc a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;transition:all .25s}
+.soc a:hover{background:#fff;color:#0B1033}
+/* responsive */
+@media (max-width:1180px){
+ .nav{display:none}.burger{display:flex}.hdr-r .login,.hdr-r .btn{display:none}
+ .hdr .wrap{justify-content:space-between}
+ .mnav{display:flex;flex-direction:column;position:fixed;inset:76px 0 0;background:#fff;z-index:59;padding:16px var(--pad) 32px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s;overflow:auto}
+ .menu-open .mnav{opacity:1;visibility:visible;transform:none}
+ .menu-open .hdr{background:#fff}
+ .mnav a.l{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--f-d);font-size:20px;font-weight:600;letter-spacing:-.02em}
+ .mnav .btns{display:grid;gap:10px;margin-top:24px}
+ .track.p{grid-auto-columns:calc((100% - 2*24px)/3)}
+ .track.x{grid-auto-columns:calc((100% - 3*24px)/4)}
+ .acc-copy{padding:48px 0 48px 44px}
+ .role-main{padding:36px}
+}
+@media (max-width:960px){
+ .hero .wrap{grid-template-columns:1fr;height:auto}
+ .hero-copy{padding:24px 0 0}
+ .hero-vis{height:600px}
+ .ev-float{right:auto;left:0}
+ .head{grid-template-columns:1fr}.head p,.head .tools{justify-self:start}
+ .role{grid-template-columns:1fr}.role-main{min-height:0}
+ .track.r{grid-auto-columns:calc((100% - 24px)/2)}
+ .track.p{grid-auto-columns:calc((100% - 24px)/2)}
+ .acc{grid-template-columns:minmax(0,1fr)}.acc-copy{padding:48px 40px 0}.acc-vis{height:460px}
+ .path{grid-template-columns:1fr 1fr;row-gap:44px}.path::before{display:none}
+ .stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14);margin-top:28px}
+ .about,.evwrap,.diag,.faq,.cta-card{grid-template-columns:1fr}.about{gap:48px}.evwrap,.faq{gap:40px}.faq .side{position:static}
+ .cta-card{padding:44px;gap:36px}
+ .ftr .top{grid-template-columns:1fr 1fr}
+ .logos .wrap{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .hdr .wrap{height:64px}.logo img{height:30px}.mnav{inset:64px 0 0}
+ .hero{margin-top:-65px;padding-top:65px}
+ html{scroll-padding-top:72px}
+ .hero-copy{padding-top:20px}
+ .rating{height:36px;font-size:13px;padding:0 12px}
+ .hero h1{font-size:clamp(38px,11vw,46px);margin-top:20px;letter-spacing:-.04em}
+ .hero .lead{font-size:16.5px;margin-top:18px}
+ .hero .btns{margin-top:26px;display:grid;grid-template-columns:1fr;gap:10px}.hero .btns .btn{width:100%}
+ .facts{margin-top:28px;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}
+ .facts div{padding:0 12px}.facts b{font-size:19px}.facts span{font-size:12.5px;line-height:1.3}
+ .hero-vis{height:470px;margin:8px calc(-1*var(--pad)) 0}
+ .hero-vis img.person{height:100%}
+ .ev-float{left:var(--pad);right:var(--pad);width:auto;bottom:20px}
+ .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .seg [role=tab]{padding:0 8px;font-size:13.5px;justify-content:center;height:46px;white-space:normal;text-align:center;line-height:1.2;gap:7px}
+ .role-main{padding:26px}
+ .pick{grid-template-columns:1fr 36px;padding:18px 20px;gap:4px 14px}
+ .pick .k{grid-row:auto;grid-column:1;margin:0}.pick h4{grid-column:1}.pick p{grid-column:1}.pick .go{grid-column:2;grid-row:1/span 3;width:36px;height:36px}
+ .head .tools .link{display:none}
+ .track.p,.track.r{grid-auto-columns:86%}
+ .track.x{grid-auto-columns:62%}
+ .prog-foot{flex-direction:column-reverse;align-items:stretch}.prog-foot .rail{max-width:none}
+ .acc{border-radius:28px}.acc .pill{white-space:normal;height:auto;padding:7px 12px;line-height:1.3;align-items:flex-start}.acc .pill .dot{margin-top:5px}.acc-copy{padding:32px 22px 0}
+ .acc h2{font-size:clamp(28px,9.2vw,56px)}
+ .prog-foot .counter{display:none}.prog-foot>div:last-child{justify-content:space-between}
+ .acc .sub{font-size:17px}
+ .feat{grid-template-columns:1fr}
+ .acc .btns{display:grid}.acc .btns .btn{width:100%}
+ .acc-vis{height:400px}
+ .path{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}.stat{padding:24px 16px 4px}.stat:nth-child(odd){border-left:0;padding-left:0}.stat:nth-child(n+3){margin-top:20px}
+ .stat b{font-size:44px}.stat .lb{font-size:14px}
+ .checks{grid-template-columns:1fr}
+ .collage .cap{display:none}
+ .evf{grid-template-columns:1fr}.evf-copy{padding:24px}.evf-vis{height:300px;order:-1}.cd div{min-width:0;flex:1}.evf .btn{width:100%}
+ .ev{grid-template-columns:60px 1fr;gap:16px}.ev .go{display:none}.ev .date b{font-size:30px}.ev h3{font-size:16.5px}
+ .quiz{padding:24px}.quiz h3{font-size:20px}
+ .quiz .qnote{margin-top:auto;padding-top:8px;font-size:13.5px;color:var(--muted)}
+.tl.all{background:var(--ink);color:#fff;justify-content:center}.tl.all small{color:#B9BCD8}.tl.all .ic{color:#fff}.tl.all:hover{background:var(--indigo)}
+.tlist{grid-template-columns:1fr}.tl{border-left:0!important;border-top:1px solid var(--line)!important}.tl:first-child{border-top:0!important}
+ .posts{grid-template-columns:1fr}.cover{aspect-ratio:16/10}
+ .qa summary{font-size:16.5px;padding:20px 0}.qa p{padding-right:0}
+ .cta-card{padding:28px 20px;border-radius:28px}.form{padding:22px}.form .row{grid-template-columns:1fr}
+ .ftr .top{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script src="../assets/ui.js" defer></script>
+</head>
+<body>
+<header class="hdr" data-header>
+<div class="wrap">
+<a class="logo" href="./" aria-label="Бізнес Конструктор — на головну"><img src="../assets/logo/BK-logo-horizontal-navy.png" alt="Бізнес Конструктор" width="161" height="36"></a>
+<nav class="nav" aria-label="Головне меню"><a href="../../programs/">Навчання</a><a href="../../business/consulting/">Консалтинг</a><a href="../../diagnostics/">Тести</a><a href="../../events/">Ефіри</a><a href="../../about/">Про нас</a><a href="../../reviews/">Відгуки</a></nav>
+<div class="hdr-r"><a class="login" href="#" title="Вхід до кабінету учасника (у концепті не підключено)">Увійти</a><a class="btn btn-indigo btn-sm" href="../../diagnostics/">Почати</a>
+<button class="burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mnav" aria-label="Відкрити меню"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Мобільне меню"><a class="l" href="../../programs/">Навчання<svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="l" href="../../business/consulting/">Консалтинг<svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="l" href="../../diagnostics/">Тести<svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="l" href="../../events/">Ефіри<svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="l" href="../../about/">Про нас<svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a class="l" href="../../reviews/">Відгуки<svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><div class="btns"><a class="btn btn-warm" href="../../programs/">Обрати програму <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-white" href="#">Увійти</a></div></nav><main><section class="hero">
+<div class="beams" aria-hidden="true"><i style="--x:46%;--w:150px;--c:rgba(124,108,246,.30);--b:40px;--o:1;--d:0s"></i><i style="--x:58%;--w:70px;--c:rgba(59,59,234,.22);--b:26px;--o:1;--d:-4s"></i><i style="--x:66%;--w:190px;--c:rgba(185,180,255,.55);--b:46px;--o:1;--d:-8s"></i><i style="--x:80%;--w:90px;--c:rgba(124,108,246,.26);--b:30px;--o:1;--d:-2s"></i><i style="--x:90%;--w:160px;--c:rgba(185,180,255,.5);--b:44px;--o:1;--d:-11s"></i><i style="--x:35%;--w:60px;--c:rgba(185,180,255,.35);--b:24px;--o:.7;--d:-6s"></i></div>
+<div class="wrap">
+<div class="hero-copy">
+<div class="rating"><span class="stars" aria-hidden="true"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><b>4.9</b><span>від 3 290+ підприємців</span></div>
+<h1><span class="l">Місце, де</span><span class="l grad">бізнес стає</span><span class="l grad">прибутковим</span></h1>
+<p class="lead">Освітні програми, консалтинг та менторство для підприємців, які хочуть вийти з операційного хаосу та побудувати компанію, що працює без ручного управління.</p>
+<div class="btns"><a class="btn btn-warm" href="../../programs/">Обрати програму <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-white" href="../../diagnostics/"><span class="play"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span>Безкоштовний тест</a></div>
+<div class="facts">
+<div><b class="num"><i style="background:#13A86B"></i>5 500+</b><span>випускників</span></div>
+<div><b class="num"><i style="background:var(--indigo)"></i>14+</b><span>років на ринку</span></div>
+<div><b class="num"><i style="background:#EE5A1F"></i>300+</b><span>компаній-партнерів</span></div>
+</div>
+</div>
+<div class="hero-vis">
+<span class="halo" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
+<img class="person" src="../assets/img/kyrylo-cutout.webp" alt="Кирило Куницький, засновник «Бізнес-Конструктора»" width="900" height="1600" fetchpriority="high">
+<a class="ev-float" href="../../events/2026-12-hr-dokumenty/"><div class="d"><b>10</b><span>груд</span></div><small>Ефір о 19:00 за Києвом</small><strong>Політика, регламент чи інструкція: які HR-документи справді потрібні компанії</strong></a>
+</div>
+</div></section><section class="logos" aria-label="Компанії, працівники яких навчалися у нас"><div class="wrap"><p>Навчали керівників і команди компаній</p>
+<div class="marq"><ul><li>ПЛАНЕТА КІНО</li><li>ЕПІЦЕНТР</li><li>G.Bar</li><li>НОВИЙ ЗІР</li><li>SHERIFF</li><li>GASTRO FAMILY</li><li>ПЛАНЕТА КІНО</li><li>ЕПІЦЕНТР</li><li>G.Bar</li><li>НОВИЙ ЗІР</li><li>SHERIFF</li><li>GASTRO FAMILY</li></ul></div></div></section><section class="sec" id="by-task"><div class="wrap" data-tabs>
+<div class="head"><h2>Оберіть свою задачу</h2><p>Почніть зі своєї ролі — покажемо програми, тести й матеріали саме під вашу задачу.</p></div>
+<div class="seg" role="tablist" aria-label="Ваша задача"><span class="tab-ind" aria-hidden="true"></span><button type="button" role="tab" id="rt0" aria-controls="rp0" aria-selected="true" tabindex="0" style="--tc:#3B3BEA"><i></i>Я власник бізнесу</button><button type="button" role="tab" id="rt1" aria-controls="rp1" aria-selected="false" tabindex="-1" style="--tc:#D2336E"><i></i>Я відповідаю за HR</button><button type="button" role="tab" id="rt2" aria-controls="rp2" aria-selected="false" tabindex="-1" style="--tc:#7A3BE0"><i></i>Хочу впровадити AI</button><button type="button" role="tab" id="rt3" aria-controls="rp3" aria-selected="false" tabindex="-1" style="--tc:#13865A"><i></i>Навчання для компанії</button></div>
+<div role="tabpanel" id="rp0" aria-labelledby="rt0" ><div class="role" style="--rc:#3B3BEA">
+<div class="role-main"><span class="meta">CEO · Власник малого бізнесу · Акселератор</span><h3>Хочу перейти від ручного управління до системного розвитку компанії: структура, делегування, стратегія, показники.</h3>
+<div class="btns"><a class="btn btn-warm btn-sm" href="../../programs/ceo/">Перейти до програми <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-white btn-sm" href="../../diagnostics/">Пройти тест</a></div></div>
+<div class="picks"><a class="pick" href="../../programs/ceo/" style="--kc:var(--indigo)"><span class="k"><i class="dot"></i>Програма</span><h4>CEO: системне управління бізнесом</h4><p>онлайн, 3–4 місяці</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../programs/small-business-owner/" style="--kc:var(--indigo)"><span class="k"><i class="dot"></i>Програма</span><h4>Власник малого бізнесу</h4><p>онлайн, 3 місяці</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../diagnostics/business-system/" style="--kc:#13865A"><span class="k"><i class="dot"></i>Тест</span><h4>Наскільки системна ваша компанія?</h4><p>5 питань про системність бізнесу</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../accelerator/" style="--kc:#A3570A"><span class="k"><i class="dot"></i>Індивідуально</span><h4>Акселератор</h4><p>Менторський супровід Кирила Куницького</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></div></div></div><div role="tabpanel" id="rp1" aria-labelledby="rt1" hidden><div class="role" style="--rc:#D2336E">
+<div class="role-main"><span class="meta">HR-функція компанії</span><h3>Хочу побудувати HR-функцію компанії: підбір, адаптація, мотивація, оцінка, HR-аналітика.</h3>
+<div class="btns"><a class="btn btn-warm btn-sm" href="../../programs/hr-function/">Перейти до програми <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-white btn-sm" href="../../diagnostics/">Пройти тест</a></div></div>
+<div class="picks"><a class="pick" href="../../programs/hr-function/" style="--kc:var(--indigo)"><span class="k"><i class="dot"></i>Програма</span><h4>HR-функція компанії</h4><p>онлайн, 2–3 місяці</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../events/2026-12-hr-dokumenty/" style="--kc:#D6402A"><span class="k"><i class="dot"></i>Подія</span><h4>Політика, регламент чи інструкція: які HR-документи справді потрібні компанії</h4><p>10 грудня, 19:00 за Києвом · безкоштовно</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../diagnostics/hrd/" style="--kc:#13865A"><span class="k"><i class="dot"></i>Тест</span><h4>Наскільки ефективна ваша HR-функція</h4><p>5 питань про плинність, адаптацію, оцінку</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../blog/yak-pobuduvaty-hr-funktsiiu/" style="--kc:#7A3BE0"><span class="k"><i class="dot"></i>Стаття</span><h4>Як побудувати HR-функцію компанії</h4><p>З чого вона складається і де помиляються</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></div></div></div><div role="tabpanel" id="rp2" aria-labelledby="rt2" hidden><div class="role" style="--rc:#7A3BE0">
+<div class="role-main"><span class="meta">AI-агенти — буткемп</span><h3>Хочу підключити AI-агентів до маркетингу, продажів, HR і фінансів і керувати ними як командою.</h3>
+<div class="btns"><a class="btn btn-warm btn-sm" href="../../programs/ai-bootcamp/">Перейти до програми <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-white btn-sm" href="../../diagnostics/">Пройти тест</a></div></div>
+<div class="picks"><a class="pick" href="../../programs/ai-bootcamp/" style="--kc:var(--indigo)"><span class="k"><i class="dot"></i>Програма</span><h4>AI-агенти — буткемп</h4><p>онлайн, 8 тижнів + 2 бонусні тижні Q&amp;A</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../blog/proaktyvni-ai-agenty-dlia-biznesu/" style="--kc:#7A3BE0"><span class="k"><i class="dot"></i>Стаття</span><h4>Проактивний AI-агент і чат-бот: у чому різниця</h4><p>Що змінює агент в управлінні компанією</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../events/2026-11-ai-agents/" style="--kc:#D6402A"><span class="k"><i class="dot"></i>Запис</span><h4>Вебінар «Проактивні AI-агенти»</h4><p>Кирило Куницький, 30 листопада</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../blog/ai/" style="--kc:#7A3BE0"><span class="k"><i class="dot"></i>Знання</span><h4>AI в бізнесі</h4><p>Усі статті теми</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></div></div></div><div role="tabpanel" id="rp3" aria-labelledby="rt3" hidden><div class="role" style="--rc:#13865A">
+<div class="role-main"><span class="meta">Консалтинг · Корпоративне навчання</span><h3>Потрібні консалтинг або корпоративне навчання для команди керівників під задачі компанії.</h3>
+<div class="btns"><a class="btn btn-warm btn-sm" href="../../business/">Детальніше <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-white btn-sm" href="../../diagnostics/">Пройти тест</a></div></div>
+<div class="picks"><a class="pick" href="../../business/consulting/" style="--kc:var(--indigo)"><span class="k"><i class="dot"></i>Послуга</span><h4>Консалтинг</h4><p>Систематизація під задачі компанії</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../business/corporate-training/" style="--kc:var(--indigo)"><span class="k"><i class="dot"></i>Послуга</span><h4>Корпоративне навчання</h4><p>Програми для команди керівників</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../diagnostics/team/" style="--kc:#13865A"><span class="k"><i class="dot"></i>Тест</span><h4>Оцініть свою команду</h4><p>5 питань про ефективність команди</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a><a class="pick" href="../../business/" style="--kc:var(--ink-2)"><span class="k"><i class="dot"></i>Розділ</span><h4>Усе для компаній</h4><p>Формати, кейси, заявка</p><span class="go"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></div></div></div></div></section><section class="sec mist" id="programs"><div class="wrap" data-slider>
+<div class="head"><h2>Програми навчання</h2><p>Онлайн-програми на 2–4 місяці: записані уроки, практика на задачах вашої компанії, живі сесії з експертами.</p></div>
+<div class="track p" aria-label="Програми навчання"><a class="pcard" href="../../programs/ceo/" style="--rc:#3B3BEA"><img src="../assets/img/stage-kyrylo.webp" alt="Кирило Куницький на сцені" loading="lazy" decoding="async"><span class="pill"><i class="dot"></i>Для власників і CEO</span>
+<h3>CEO: системне управління бізнесом</h3><p>Базова 3-місячна освітньо-консалтингова програма для власників бізнесу. Ви навчитесь системно управляти компанією та вийти з операційки.</p><div class="ft"><span>онлайн, 3–4 місяці</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a><a class="pcard" href="../../programs/coo/" style="--rc:#D6402A"><img src="../assets/img/school-board.webp" alt="Кирило Куницький пояснює систему управління біля екрана" loading="lazy" decoding="async"><span class="pill"><i class="dot"></i>Для COO і власників</span>
+<h3>Операційний директор (COO)</h3><p>Програма для CEO, COO та топменеджерів, яка допоможе побудувати ефективну операційку компанії — систему, що витримує навантаження, зміни та зростання.</p><div class="ft"><span>онлайн, 9 або 12 тижнів</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a><a class="pcard" href="../../programs/hr-function/" style="--rc:#D2336E"><img src="../assets/img/zhuravel.webp" alt="Анастасія Журавель, головна експертка програми" loading="lazy" decoding="async" style="object-position:center 20%"><span class="pill"><i class="dot"></i>Для HR</span>
+<h3>HR-функція компанії</h3><p>Програма для власників, HR-фахівців і новачків в HR: як вибудувати цілісну HR-функцію — від найму до HR-стратегії. Треки HR та HR Business Partner.</p><div class="ft"><span>онлайн, 2–3 місяці</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a><a class="pcard" href="../../programs/ai-bootcamp/" style="--rc:#7A3BE0"><img src="../assets/img/kyrylo-tablet.webp" alt="Кирило Куницький з планшетом" loading="lazy" decoding="async" style="object-position:center 20%"><span class="pill"><i class="dot"></i>AI</span>
+<h3>AI-агенти — буткемп</h3><p>Два місяці практики з Кирилом Куницьким: власний AI-асистент на вашому сервері, впроваджений у 8 ключових функцій бізнесу.</p><div class="ft"><span>онлайн, 8 тижнів + 2 бонусні тижні Q&amp;A</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a><a class="pcard" href="../../programs/effective-manager/" style="--rc:#13865A"><img src="../assets/img/practicum.webp" alt="Практикум для керівників" loading="lazy" decoding="async"><span class="pill"><i class="dot"></i>Для керівників команд</span>
+<h3>Ефективний керівник</h3><p>Інтенсивний освітньо-консалтинговий курс, який дозволить за 3 місяці опанувати сучасні інструменти лідерства та результативного управління командами.</p><div class="ft"><span>онлайн, 2–3 місяці</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a><a class="pcard" href="../../programs/small-business-owner/" style="--rc:#C46A06"><img src="../assets/img/networking.webp" alt="Зустріч власників бізнесу" loading="lazy" decoding="async"><span class="pill"><i class="dot"></i>Для власників малого бізнесу</span>
+<h3>Власник малого бізнесу</h3><p>12 тижнів інтенсивного навчання з одночасним створенням плану розвитку власної компанії при підтримці досвідчених професіоналів.</p><div class="ft"><span>онлайн, 3 місяці</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a><a class="pcard" href="../../programs/b2b-sales-management/" style="--rc:#0E7C8C"><img src="../assets/img/seminar.webp" alt="Семінар для керівників" loading="lazy" decoding="async"><span class="pill"><i class="dot"></i>Продажі</span>
+<h3>Управління B2B-продажами</h3><p>Інтенсивна програма для CEO і керівників продажів: керований і передбачуваний відділ B2B-продажів за 8 модулів.</p><div class="ft"><span>онлайн, 8 модулів</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a><a class="pcard" href="../../programs/ai-startup-founder/" style="--rc:#4B3BD6"><img src="../assets/img/summit.webp" alt="Учасники бізнес-саміту" loading="lazy" decoding="async"><span class="pill"><i class="dot"></i>AI-стартап</span>
+<h3>Фаундер AI-компанії</h3><p>Акселераційна програма для тих, у кого вже є AI-ідея або прототип: від продукту до компанії за 3 місяці.</p><div class="ft"><span>онлайн, 3 місяці, 12 модулів</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a></div>
+<div class="prog-foot"><div class="rail" aria-hidden="true"><i data-progress></i></div><div class="head-tools" style="display:flex;align-items:center;gap:20px"><a class="link" href="../../programs/">Усі програми <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="counter" data-counter aria-hidden="true"></span><div class="ctrl"><button type="button" data-prev aria-label="Попередні програми"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Наступні програми"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+</div></section><section class="acc-sec mist" id="accelerator"><div class="wrap"><div class="acc">
+<div class="beams" aria-hidden="true"><i style="--x:70%;--w:120px;--c:rgba(255,200,140,.45);--b:40px;--o:1;--d:-3s"></i><i style="--x:84%;--w:80px;--c:rgba(185,180,255,.5);--b:30px;--o:1;--d:-9s"></i><i style="--x:94%;--w:140px;--c:rgba(255,210,170,.5);--b:44px;--o:1;--d:-5s"></i></div>
+<div class="acc-copy">
+<span class="pill"><i class="dot" style="color:#F2A20C"></i>Преміум-формат індивідуального менторства</span>
+<h2>АКСЕЛЕРАТОР</h2>
+<p class="sub">Програма індивідуального менторського супроводу від Кирила Куницького</p>
+<div class="dur"><b>8 місяців</b><span>менторського<br>супроводу</span></div>
+<ul class="feat"><li><span class="ib"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 4-2 6 2 0 4.7-.5 6-2"/><path d="M9 15l-3-3c1.5-4.5 5-8.5 12-9-.5 7-4.5 10.5-9 12z"/><circle cx="14.5" cy="9.5" r="1.6"/><path d="M6 12H3l2.5-3.5H9M12 18v3l3.5-2.5V15"/></svg></span><span>Пряме менторство від бізнес-практика з 25+ роками досвіду</span></li><li><span class="ib"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5a2.5 2.5 0 0 0-4.6 1.2A3 3 0 0 0 3.5 11a3 3 0 0 0 1.2 4.6 2.8 2.8 0 0 0 4.8 2.2V4.5z"/><path d="M14.5 4.5a2.5 2.5 0 0 1 4.6 1.2 3 3 0 0 1 1.4 5.3 3 3 0 0 1-1.2 4.6 2.8 2.8 0 0 1-4.8 2.2V4.5z"/><path d="M9.5 9H7.5M14.5 13h2"/></svg></span><span>Індивідуальна стратегія трансформації бізнесу</span></li><li><span class="ib"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>Системне зростання всіх ключових показників</span></li><li><span class="ib"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/></svg></span><span>Гарантована трансформація за 8 місяців</span></li></ul>
+<div class="btns"><a class="btn btn-warm" href="../../accelerator/">Детальніше <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-white" href="../../accelerator/#apply">Записатись на співбесіду</a></div>
+</div>
+<div class="acc-vis"><span class="ring" aria-hidden="true"></span><img src="../assets/img/c4-kyrylo-chin.webp" alt="Кирило Куницький, ментор Акселератора" width="726" height="1150" loading="lazy" decoding="async"></div>
+</div></div></section><section class="sec" id="how"><div class="wrap">
+<div class="head"><h2>Як проходить навчання</h2><p>Чотири кроки від хаосу до керованої системи, яка працює без вашого постійного втручання.</p></div>
+<ol class="path"><li><span class="n">1</span><h3>Діагностика</h3><p>Проходьте безкоштовний тест і дізнайтеся, що зараз стримує ваш бізнес.</p><a class="link" href="../../diagnostics/">Пройти тест <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><span class="n">2</span><h3>Навчання</h3><p>Обирайте програму під вашу роль — CEO, COO, керівник, власник малого бізнесу або HR.</p><a class="link" href="../../programs/">Обрати програму <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><span class="n">3</span><h3>Впровадження</h3><p>Застосовуйте інструменти у своїй компанії з підтримкою експертів і спільноти.</p><a class="link" href="../../business/consulting/">Консалтинг <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><span class="n">4</span><h3>Масштабування</h3><p>Отримуйте індивідуальний менторський супровід для виходу на новий рівень — в Акселераторі.</p><a class="link" href="../../accelerator/">Про Акселератор <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ol></div></section><section class="sec nums" id="numbers"><div class="beams" aria-hidden="true"><i style="--x:8%;--w:120px;--c:rgba(59,59,234,.55);--b:50px;--o:1;--d:0s"></i><i style="--x:30%;--w:60px;--c:rgba(124,108,246,.35);--b:30px;--o:1;--d:-5s"></i><i style="--x:62%;--w:160px;--c:rgba(59,59,234,.45);--b:60px;--o:1;--d:-9s"></i><i style="--x:88%;--w:90px;--c:rgba(124,108,246,.4);--b:36px;--o:1;--d:-3s"></i></div><div class="wrap">
+<div class="head"><h2>«Бізнес-Конструктор» у цифрах</h2><p>Те, що за роки роботи стоїть за методологією: випускники, компанії-партнери й оцінки підприємців.</p></div>
+<div class="stats">
+<div class="stat"><b class="num">4.9</b><span class="stars" aria-hidden="true"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="lb">середня оцінка від 3 290+ підприємців</span></div>
+<div class="stat"><b class="num"><span data-countup="5500" data-fmt="space">5 500</span><sup>+</sup></b><span class="lb">випускників освітніх програм</span></div>
+<div class="stat"><b class="num"><span data-countup="14">14</span><sup>+</sup></b><span class="lb">років на ринку</span></div>
+<div class="stat"><b class="num"><span data-countup="300">300</span><sup>+</sup></b><span class="lb">компаній-партнерів</span></div>
+</div></div></section><section class="sec" id="about"><div class="wrap about">
+<div><h2>Не мотиваційні лекції, а система, яку впроваджують</h2><p class="p">«Бізнес-Конструктор» — міжнародна освітньо-консалтингова компанія для власників бізнесу та топменеджерів. Основа — методологія систематизації бізнесу Кирила Куницького.</p><p class="p">Ми даємо не мотиваційні лекції, а конкретні інструменти, менторство та середовище, де бізнес стає керованим і масштабованим:</p>
+<ul class="checks"><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Сучасні знання з розвитку бізнесу</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Впровадження інструментів у своїй компанії</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Розвиток топменеджменту</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ком'юніті підприємців, що розвивається</span></li></ul><a class="link" href="../../about/">Більше про компанію <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="collage"><figure class="a"><img src="../assets/img/stage-wide.webp" alt="Кирило Куницький виступає перед залом підприємців" class="" loading="lazy" decoding="async"></figure><figure class="b"><img src="../assets/img/community.webp" alt="Учасники спільноти «Бізнес-Конструктора» на зустрічі" class="" loading="lazy" decoding="async"></figure>
+<div class="cap"><b>Кирило Куницький</b>засновник, автор методології</div></div>
+</div></section><section class="sec mist" id="reviews"><div class="wrap" data-slider>
+<div class="head"><h2>Що кажуть учасники</h2><div class="tools"><a class="link" href="../../reviews/">Усі відгуки й кейси <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="ctrl"><button type="button" data-prev aria-label="Попередні відгуки"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Наступні відгуки"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+<div class="track r"><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Дмитро Гордон"><span class="th"><img src="../assets/img/rv-dmytro-gordon.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Дмитро Гордон</b>ТІР Сервіс міСТО</span></a>
+<div class="bd"><blockquote>«Завдяки курсу вдалося звільнити 30–40% робочого часу для стратегічного розвитку.»</blockquote><div class="who"><span>CEO: системне управління бізнесом</span></div></div></article><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Віталій Юхимчук"><span class="th"><img src="../assets/img/rv-vitalii-yukhymchuk.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Віталій Юхимчук</b>ARKA</span></a>
+<div class="bd"><blockquote>«Програма дала результати вже після реалізації 10% інструментів, а потенціал для подальшого росту величезний.»</blockquote><div class="who"><span>CEO: системне управління бізнесом</span></div></div></article><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Валерія Форкун"><span class="th"><img src="../assets/img/rv-valeriya-forkun.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Валерія Форкун</b>Ветеринарна клініка «Довіра»</span></a>
+<div class="bd"><blockquote>«Ми впровадили організаційну структуру, зробили АВС-аналіз персоналу, переформували команди і отримали слова вдячності від колег.»</blockquote><div class="who"><span>CEO медичного бізнесу</span></div></div></article><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Роман Безносюк"><span class="th"><img src="../assets/img/rv-penman.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Роман Безносюк</b>Penman</span></a>
+<div class="bd"><blockquote>«Завдяки цим інструментам я краще розумію, як масштабувати бізнес і вирішувати проблеми з управлінням командою.»</blockquote><div class="who"><span>Учасник програми</span></div></div></article><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Світлана Митяй"><span class="th"><img src="../assets/img/rv-svitlana-mytyaj.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Світлана Митяй</b>Академія інтернет-маркетингу WebPromoExperts</span></a>
+<div class="bd"><blockquote>«Програма систематизує всі аспекти управління та дає чіткий вектор руху.»</blockquote><div class="who"><span>CEO: системне управління бізнесом</span></div></div></article><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Олександр Панів"><span class="th"><img src="../assets/img/rv-oleksandr-paniv.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Олександр Панів</b>Мережа кавʼярень «Місцеві»</span></a>
+<div class="bd"><blockquote>«Ми одразу почали впроваджувати зміни: створили карти посад, оптимізували структуру та налагодили тет-а-тет зустрічі з командою.»</blockquote><div class="who"><span>Учасник програми</span></div></div></article><article class="rcard text"><div class="bd"><span class="q" aria-hidden="true">“</span><blockquote>«Відчувалась постійна підтримка і мотивація. Дуже вдячна своєму консультанту та всій команді!»</blockquote><div class="who"><b>Людмила Деревенець</b><span>HR-функція компанії</span></div></div></article><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Діана Суринець"><span class="th"><img src="../assets/img/rv-diana-surynets.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Діана Суринець</b>Гастропаб “Пелікан”</span></a>
+<div class="bd"><blockquote>«Одразу почала використовувати карти посад, чек-листи та інструменти для планування.»</blockquote><div class="who"><span>Учасник програми</span></div></div></article><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Анна Окружко"><span class="th"><img src="../assets/img/rv-anna-okruzhko.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Анна Окружко</b>«Bright Dentistry»</span></a>
+<div class="bd"><blockquote>«Особливо цінним для мене були кейси та можливість отримати відповіді на всі запитання.»</blockquote><div class="who"><span>CEO медичного бізнесу</span></div></div></article><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Роман Заверуха"><span class="th"><img src="../assets/img/rv-roman-zaveruha.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Роман Заверуха</b>Розумний дім IQDIM</span></a>
+<div class="bd"><blockquote>«Програма дала чіткі знання, які допомогли навести лад у процесах компанії, що займається автоматизацією приміщень.»</blockquote><div class="who"><span>Учасник програми</span></div></div></article><article class="rcard"><a class="v" href="../../reviews/" aria-label="Дивитися відеовідгук: Світлана Ледіна"><span class="th"><img src="../assets/img/rv-svitlana-ledina.webp" alt="" loading="lazy" decoding="async"><span class="pb"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="lbl"><em><i class="dot"></i>Відеовідгук</em><b>Світлана Ледіна</b>Медичний центр «Діавіта інститут»</span></a>
+<div class="bd"><blockquote>«Це навчання стало для мене каталізатором розвитку – я дізналася багато нового та вже впровадила поради у свою роботу.»</blockquote><div class="who"><span>CEO медичного бізнесу</span></div></div></article></div><div class="rail" aria-hidden="true"><i data-progress></i></div></div></section><section class="sec" id="experts"><div class="wrap" data-slider>
+<div class="head"><h2>Вчать практики, які будували свій бізнес</h2><div class="tools"><a class="link" href="../../experts/">Усі експерти <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="ctrl"><button type="button" data-prev aria-label="Попередні експерти"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Наступні експерти"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+<div class="track x"><a class="xcard" href="../../experts/kyrylo-kunitskyi/"><div class="ph"><img src="../assets/img/kyrylo-white.webp" alt="Кирило Куницький" class="" loading="lazy" decoding="async"></div><div><b>Кирило Куницький</b><span>Засновник і CEO групи компаній «Бізнес-Конструктор», автор методології систематизації бізнесу</span></div></a><a class="xcard" href="../../experts/anastasiia-zhuravel/"><div class="ph"><img src="../assets/img/zhuravel.webp" alt="Анастасія Журавель" class="" loading="lazy" decoding="async"></div><div><b>Анастасія Журавель</b><span>Головна експертка програми «HR-функція компанії», Fractional HRD в IT</span></div></a><a class="xcard" href="../../experts/eduard-bondarenko/"><div class="ph"><img src="../assets/img/ex-bondarenko.webp" alt="Едуард Бондаренко" class="" loading="lazy" decoding="async"></div><div><b>Едуард Бондаренко</b><span>Керівник корпоративних продажів monobank, основний експерт програми «Управління B2B-продажами»</span></div></a><a class="xcard" href="../../experts/oksana-skorobrekha/"><div class="ph"><img src="../assets/img/ex-skorobrekha.webp" alt="Оксана Скоробреха" class="" loading="lazy" decoding="async"></div><div><b>Оксана Скоробреха</b><span>Директорка департаменту по взаємодії з бізнес-клієнтами в OLX</span></div></a><a class="xcard" href="../../experts/anika-kulikovska/"><div class="ph"><img src="../assets/img/ex-kulikovska.webp" alt="Аніка Куліковська" class="" loading="lazy" decoding="async"></div><div><b>Аніка Куліковська</b><span>Засновниця агенції діджитал-продажів POLUBYMO</span></div></a><a class="xcard" href="../../experts/pavlo-yakovenko/"><div class="ph"><img src="../assets/img/ex-yakovenko.webp" alt="Павло Яковенко" class="" loading="lazy" decoding="async"></div><div><b>Павло Яковенко</b><span>Засновник і керуючий партнер компанії CRMiUM</span></div></a><a class="xcard" href="../../experts/kateryna-lekhan-mukhina/"><div class="ph"><img src="../assets/img/ex-lekhan.webp" alt="Катерина Лехан-Мухіна" class="" loading="lazy" decoding="async"></div><div><b>Катерина Лехан-Мухіна</b><span>HRD фонду Energy Act for Ukraine</span></div></a><a class="xcard" href="../../experts/artur-lupashko/"><div class="ph"><span class="mono" aria-hidden="true">АЛ</span></div><div><b>Артур Лупашко</b><span>Засновник групи компаній Ribas Hotels Group</span></div></a><a class="xcard" href="../../experts/olena-borysova/"><div class="ph"><span class="mono" aria-hidden="true">ОБ</span></div><div><b>Олена Борисова</b><span>Керуюча партнерка та CEO мережі Gastrofamily</span></div></a><a class="xcard" href="../../experts/ihor-syrovatko/"><div class="ph"><span class="mono" aria-hidden="true">ІС</span></div><div><b>Ігор Сироватко</b><span>Операційний директор OLX в Україні та Центральній Азії</span></div></a><a class="xcard" href="../../experts/dmytro-stryzhov/"><div class="ph"><span class="mono" aria-hidden="true">ДС</span></div><div><b>Дмитро Стрижов</b><span>Засновник і член Advisory Board охоронного холдингу SHERIFF</span></div></a><a class="xcard" href="../../experts/maryna-avdieieva/"><div class="ph"><span class="mono" aria-hidden="true">МА</span></div><div><b>Марина Авдєєва</b><span>Співвласниця «Арсенал Страхування», засновниця Easy Peasy Insurtech</span></div></a><a class="xcard" href="../../experts/maksym-plakhtii/"><div class="ph"><span class="mono" aria-hidden="true">МП</span></div><div><b>Максим Плахтій</b><span>Засновник Karabas.com</span></div></a><a class="xcard" href="../../experts/yaroslav-zablotskyi/"><div class="ph"><span class="mono" aria-hidden="true">ЯЗ</span></div><div><b>Ярослав Заблоцький</b><span>Засновник і керівник мережі клінік «Клініка Заблоцького»</span></div></a></div><div class="rail" aria-hidden="true"><i data-progress></i></div></div></section><section class="sec mist" id="events"><div class="wrap">
+<div class="head"><h2>Ефіри та події</h2><div class="tools"><a class="link" href="../../events/">Календар подій <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="evwrap">
+<article class="evf"><div class="evf-copy">
+<div class="meta"><span class="pill">вебінар</span><span class="free">безкоштовно</span></div>
+<p class="when"><b class="num">10 грудня</b>четвер, 19:00 за Києвом</p>
+<h3><a href="../../events/2026-12-hr-dokumenty/">Політика, регламент чи інструкція: які HR-документи справді потрібні компанії</a></h3>
+<p class="spk">Спікерка — Анастасія Журавель</p>
+<div class="cd" data-countdown="2026-12-10T19:00:00+02:00" aria-label="До початку ефіру"><div><b class="num" data-d>00</b><span>днів</span></div><div><b class="num" data-h>00</b><span>годин</span></div><div><b class="num" data-m>00</b><span>хвилин</span></div></div>
+<a class="btn btn-warm" href="../../events/2026-12-hr-dokumenty/">Зареєструватися <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="evf-vis"><img src="../assets/img/zhuravel-cutout.webp" alt="Анастасія Журавель" loading="lazy" decoding="async"></div></article>
+<div class="evlist"><h3>Записи минулих ефірів</h3><ul style="list-style:none"><li class="ev past"><div class="date"><b class="num">30</b><span>листопада</span></div>
+<div><div class="meta"><span class="pill">вебінар</span><span>запис</span><span>Кирило Куницький</span></div><h3><a href="../../events/2026-11-ai-agents/">Вебінар «Проактивні AI-агенти»</a></h3></div><span class="go" aria-hidden="true"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></li><li class="ev past"><div class="date"><b class="num">25</b><span>листопада</span></div>
+<div><div class="meta"><span class="pill">вебінар</span><span>запис</span><span>Анастасія Журавель</span></div><h3><a href="../../events/2026-11-hr-kalendar/">HR-календар на тиждень</a></h3></div><span class="go" aria-hidden="true"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></li><li class="ev past"><div class="date"><b class="num">19</b><span>листопада</span></div>
+<div><div class="meta"><span class="pill">майстер-клас</span><span>запис</span><span>Анастасія Журавель</span></div><h3><a href="../../events/2026-11-kerovanyi-rezultat/">Керований результат: цілі HR, які власник дійсно оцінить</a></h3></div><span class="go" aria-hidden="true"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></li><li class="ev past"><div class="date"><b class="num">21</b><span>жовтня</span></div>
+<div><div class="meta"><span class="pill">вебінар</span><span>запис</span><span>Кирило Куницький</span></div><h3><a href="../../events/2026-10-antykrykhkyi-biznes/">Вебінар «Антикрихкий бізнес»</a></h3></div><span class="go" aria-hidden="true"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></li></ul></div>
+</div></div></section><section class="sec" id="diagnostics"><div class="wrap">
+<div class="head"><h2>Безкоштовні тести для бізнесу</h2><p>Короткі тести з рекомендацією, з чого почати: управління, HR, фінанси, продажі, маркетинг, стратегія.</p></div>
+<div class="diag">
+<div class="quiz" data-quiz><div class="top"><span>Наскільки системна ваша компанія?</span><span>Питання 1 з 5</span></div><div class="bar"><i data-qbar></i></div>
+<h3>Наскільки чітко ви розумієте свою бізнес-модель?</h3><div class="opts"><button type="button" data-opt aria-pressed="false">Повністю розумію і документовано</button><button type="button" data-opt aria-pressed="false">Є розуміння, але не задокументовано</button><button type="button" data-opt aria-pressed="false">Частково розумію</button><button type="button" data-opt aria-pressed="false">Немає чіткого розуміння</button></div>
+<div class="res" data-result hidden><span>Відповідь збережено. Ще 4 питань — і ви отримаєте рекомендації.</span><a class="btn btn-warm btn-sm" href="../../diagnostics/business-system/">Продовжити тест <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="qnote">5 питань · близько 2 хвилин · рекомендації одразу після тесту</p></div>
+<div class="tlist"><a class="tl" href="../../diagnostics/ceo/" style="--tc:#3B3BEA"><span class="t"><i class="dot"></i>CEO</span><b>Наскільки ви ефективний CEO</b><small>5 питань</small><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="tl" href="../../diagnostics/coo/" style="--tc:#D6402A"><span class="t"><i class="dot"></i>COO</span><b>Наскільки ефективне операційне управління</b><small>5 питань</small><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="tl" href="../../diagnostics/hrd/" style="--tc:#D2336E"><span class="t"><i class="dot"></i>HR</span><b>Наскільки ефективна ваша HR-функція</b><small>5 питань</small><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="tl" href="../../diagnostics/team/" style="--tc:#A3570A"><span class="t"><i class="dot"></i>Команда</span><b>Оцініть свою команду</b><small>5 питань</small><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="tl" href="../../diagnostics/cfo/" style="--tc:#7A3BE0"><span class="t"><i class="dot"></i>CFO</span><b>Наскільки ефективне управління фінансами</b><small>5 питань</small><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="tl" href="../../diagnostics/cso/" style="--tc:#13865A"><span class="t"><i class="dot"></i>Продажі</span><b>Наскільки ефективні ваші продажі</b><small>5 питань</small><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="tl" href="../../diagnostics/marketing/" style="--tc:#0E7C8C"><span class="t"><i class="dot"></i>Маркетинг</span><b>Наскільки ефективний ваш маркетинг</b><small>5 питань</small><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="tl all" href="../../diagnostics/"><b>Усі тести</b><small>Самодіагностика за 8 напрямами</small><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></div></section><section class="sec mist" id="blog"><div class="wrap">
+<div class="head"><h2>Знання для власників і керівників</h2><div class="tools"><a class="link" href="../../blog/">Увесь блог <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="posts"><a class="post" href="../../blog/yak-pobuduvaty-hr-funktsiiu/"><div class="cover hr" aria-hidden="true"><div class="flow"><span>Підбір</span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Адаптація</span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Мотивація</span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Оцінка</span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>HR-аналітика</span></div></div><div class="bd"><small>HR і команда · Анастасія Журавель</small><h3>Як побудувати HR-функцію компанії: з чого вона складається і де найчастіше помиляються</h3><p>Що таке HR-функція компанії, з яких процесів вона складається, ознаки, що їй бракує системи, і шість типових помилок — за матеріалами вебінарів Анастасії Журавель.</p><div class="ft"><span>8 грудня 2026</span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></a><a class="post" href="../../blog/proaktyvni-ai-agenty-dlia-biznesu/"><div class="cover ai" aria-hidden="true"><div class="vs"><div><b>Чат-бот</b><ol><li>чекає на запит</li><li>відповідає</li></ol></div><div><b>Проактивний агент</b><ol><li>помічає проблему</li><li>діє сам</li><li>доводить до кінця</li></ol></div></div></div><div class="bd"><small>AI в бізнесі · Кирило Куницький</small><h3>Проактивний AI-агент і чат-бот: у чому різниця для бізнесу</h3><p>Звичайний AI-асистент чекає на запит. Проактивний агент сам помічає проблему і доводить задачу до кінця. Розбираємо, що це змінює в управлінні компанією.</p><div class="ft"><span>8 грудня 2026</span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></a></div><div class="topics"><a href="../../blog/hr/">HR і команда<small>1</small></a><a href="../../blog/management/">Управління та систематизація</a><a href="../../blog/operations/">Операційне управління</a><a href="../../blog/sales-marketing/">Продажі й маркетинг</a><a href="../../blog/finance/">Фінанси</a><a href="../../blog/ai/">AI в бізнесі<small>1</small></a></div></div></section><section class="sec" id="faq"><div class="wrap faq">
+<div class="side"><h2>Питання про навчання</h2><p>Оплата, доступ до матеріалів, сертифікати. Питання про конкретну програму — на її сторінці.</p><div class="btns"><a class="btn btn-white btn-sm" href="../../faq/">Усі питання</a><a class="btn btn-indigo btn-sm" href="../../contacts/">Поставити питання</a></div></div>
+<div><details class="qa" open><summary>Як оплатити навчання?<span class="pm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Безготівковим переказом на рахунок, указаний у рахунку на оплату; через сервіс онлайн-платежів; або іншим способом за домовленістю з компанією. Вартість визначається в рахунку, який вам надішлють після заявки (згідно з публічною офертою).</p></details><details class="qa"><summary>Чи можна оплатити частинами?<span class="pm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Для частини програм доступна оплата частинами через monobank або ПриватБанк (наприклад, «HR-функція компанії»).</p></details><details class="qa"><summary>У який строк потрібно оплатити рахунок?<span class="pm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Згідно з офертою — протягом 3 банківських днів з дати виставлення рахунку, але не пізніше ніж за 1 банківський день до початку надання послуг, якщо інше не погоджено сторонами. Якщо ви оплатили частину, це вважається передоплатою, а повну вартість потрібно сплатити до дати старту.</p></details><details class="qa"><summary>Як я отримаю доступ до навчання?<span class="pm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Доступ до матеріалів надсилаємо на електронну пошту, яку ви вказали під час замовлення.</p></details><details class="qa"><summary>Чи отримаю я сертифікат?<span class="pm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Так, на програмах (зокрема CEO, «Операційний директор», «HR-функція компанії») після проходження навчання видається сертифікат про проходження програми.</p></details><details class="qa"><summary>Чи можна повернути кошти за програму?<span class="pm"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Так, за письмовим запитом, за вирахуванням компенсації організаційних витрат: 20% вартості — якщо запит надійшов за 1–3 місяці до старту; 30% — якщо менше ніж за місяць; після старту — за формулою з документа «Умови повернення коштів». Перенесення занять або пропуск занять не є підставою для повернення.</p></details></div></div></section><section class="cta mist" id="apply"><div class="wrap"><div class="cta-card"><div class="beams" aria-hidden="true"><i style="--x:6%;--w:90px;--c:rgba(185,180,255,.35);--b:36px;--o:1;--d:-2s"></i><i style="--x:40%;--w:140px;--c:rgba(124,108,246,.4);--b:50px;--o:1;--d:-7s"></i><i style="--x:72%;--w:70px;--c:rgba(255,255,255,.18);--b:26px;--o:1;--d:-4s"></i></div>
+<div><h2>Готові перетворити хаос на системний бізнес?</h2><p class="lead">Почніть із безкоштовного тесту або залиште запит — ми зв'яжемося з вами й допоможемо обрати програму.</p><ul class="checks"><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Підберемо програму під вашу роль і задачу</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Розповімо про формати, старт найближчого потоку й оплату частинами</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Або почніть із безкоштовного тесту — 2 хвилини</span></li></ul></div>
+<form class="form" data-demo novalidate aria-label="Запит на консультацію">
+<label>Ім'я та прізвище<input name="name" autocomplete="name" required></label>
+<div class="row"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label></div>
+<label>Опишіть ваш запит<textarea name="msg"></textarea></label>
+<p class="err" data-error hidden role="alert">Заповніть ім'я, email і телефон — так ми зможемо зв'язатися з вами.</p>
+<button class="btn btn-warm" type="submit">Відправити запит <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="ok" data-ok hidden tabindex="-1">Дякуємо! Запит отримано — менеджер зв'яжеться з вами найближчим часом.</p>
+<p class="note">Натискаючи кнопку, ви погоджуєтеся з політикою конфіденційності.</p></form></div></div></section></main><footer class="ftr"><div class="wrap"><div class="top"><div><img src="../assets/logo/BK-logo-horizontal-white.png" alt="Бізнес Конструктор" loading="lazy"><p>Міжнародна освітньо-консалтингова компанія для власників бізнесу та топменеджерів. 14+ років на ринку.</p>
+<div class="soc"><a href="../../contacts/" aria-label="Telegram"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.5M21 4l-3 16-9-6.5M21 4 9 13.5V19l3-3.5"/></svg></a><a href="../../contacts/" aria-label="Пошта"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><a href="../../contacts/" aria-label="Телефон"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></a></div></div><div><h4>Програми</h4><ul><li><a href="../../programs/hr-function/">HR-функція компанії</a></li><li><a href="../../programs/ceo/">CEO: системне управління бізнесом</a></li><li><a href="../../programs/coo/">Операційний директор (COO)</a></li><li><a href="../../programs/effective-manager/">Ефективний керівник</a></li><li><a href="../../programs/small-business-owner/">Власник малого бізнесу</a></li><li><a href="../../programs/ai-bootcamp/">AI-агенти — буткемп</a></li><li><a href="../../courses/">Курси в записі</a></li><li><a href="../../accelerator/">Акселератор</a></li></ul></div><div><h4>Компаніям</h4><ul><li><a href="../../business/consulting/">Консалтинг</a></li><li><a href="../../business/corporate-training/">Корпоративне навчання</a></li><li><a href="../../business/">Усе для компаній</a></li></ul></div><div><h4>Ресурси</h4><ul><li><a href="../../events/">Події</a></li><li><a href="../../diagnostics/">Самодіагностика</a></li><li><a href="../../blog/">Блог</a></li><li><a href="../../reviews/">Відгуки й кейси</a></li><li><a href="../../experts/">Експерти</a></li></ul></div><div><h4>Компанія</h4><ul><li><a href="../../about/">Про нас</a></li><li><a href="../../contacts/">Контакти</a></li><li><a href="../../faq/">Питання й відповіді</a></li><li><a href="../../legal/offer/">Публічна оферта</a></li><li><a href="../../legal/privacy/">Політика конфіденційності</a></li></ul></div></div>
+<div class="bot"><span>© «Бізнес-Конструктор», 2026</span><span>Засновник — Кирило Куницький</span></div></div></footer>
+</body></html>
